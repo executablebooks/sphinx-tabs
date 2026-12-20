@@ -134,12 +134,6 @@ function selectNamedTabs(name, clickedId=null) {
     })
 }
 
-if (typeof exports === 'undefined') {
-  exports = {};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { keyTabs, changeTabs, selectTab, deselectTabList, selectNamedTabs };
 }
-
-exports.keyTabs = keyTabs;
-exports.changeTabs = changeTabs;
-exports.selectTab = selectTab;
-exports.deselectTabList = deselectTabList;
-exports.selectNamedTabs = selectNamedTabs;
