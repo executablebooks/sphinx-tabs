@@ -91,6 +91,25 @@ The contents of each tab can be displayed by clicking on the tab that you wish t
 
 Alternatively, tab sets can be focused using :kbd:`Tab`. The :kbd:`Left Arrow` and :kbd:`Right Arrow` keys can then be used to navigate across the tab set and :kbd:`Enter` can be used to select a tab.
 
+To start with all panels closed, add ``:hide_by_default:`` to the ``tabs`` directive.
+The first tab remains reachable with the keyboard.
+
+.. code-block:: RST
+
+   .. tabs::
+      :hide_by_default:
+
+      .. tab:: Hint
+
+         A hint.
+
+      .. tab:: Solution
+
+         The answer.
+
+This option applies only to the current tab set.
+For grouped tabs, a selection saved in the browser session still takes precedence.
+
 Nested Tabs
 ===========
 
