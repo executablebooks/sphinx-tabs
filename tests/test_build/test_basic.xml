@@ -21,3 +21,15 @@
         <div aria-labelledby="tab-0-0-3" classes="sphinx-tabs-panel" hidden="true" ids="panel-0-0-3" name="0-3" role="tabpanel" tabindex="0">
             <paragraph>
                 A number in the name.
+    <container classes="sphinx-tabs" type="tab-element">
+        <div aria-label="Tabbed content" classes="closeable" role="tablist">
+            <button aria-controls="panel-1-1-0" aria-selected="false" classes="sphinx-tabs-tab" ids="tab-1-1-0" name="1-0" role="tab" tabindex="0">
+                Hint
+            <button aria-controls="panel-1-1-1" aria-selected="false" classes="sphinx-tabs-tab" ids="tab-1-1-1" name="1-1" role="tab" tabindex="-1">
+                Solution
+        <div aria-labelledby="tab-1-1-0" classes="sphinx-tabs-panel" hidden="true" ids="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0">
+            <paragraph>
+                A hint.
+        <div aria-labelledby="tab-1-1-1" classes="sphinx-tabs-panel" hidden="true" ids="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0">
+            <paragraph>
+                The answer.

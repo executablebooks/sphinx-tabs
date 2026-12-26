@@ -81,6 +81,7 @@ class TabsDirective(SphinxDirective):
     """Top-level tabs directive"""
 
     has_content = True
+    option_spec = {"hide_by_default": directives.flag}
 
     def run(self):
         """Parse a tabs directive"""
@@ -102,7 +103,9 @@ class TabsDirective(SphinxDirective):
         self.env.temp_data[tabs_key] = {}
         self.env.temp_data[tabs_key]["tab_ids"] = []
         self.env.temp_data[tabs_key]["tab_titles"] = []
-        self.env.temp_data[tabs_key]["is_first_tab"] = True
+        self.env.temp_data[tabs_key]["show_first_tab"] = (
+            "hide_by_default" not in self.options
+        )
 
         self.state.nested_parse(self.content, self.content_offset, node)
 
@@ -120,7 +123,6 @@ class TabsDirective(SphinxDirective):
                 tab_name["ids"] = [f"tab-{tabs_id}-{data_tab}"]
                 tab_name["name"] = data_tab
                 tab_name["tabindex"] = "0" if idx == 0 else "-1"
-                tab_name["aria-selected"] = "true" if idx == 0 else "false"
                 tab_name["aria-controls"] = tab_name["ids"][0].replace("tab-", "panel-")
 
                 tablist += tab_name
@@ -173,7 +175,10 @@ class TabDirective(SphinxDirective):
         if include_tabs_id_in_data_tab:
             data_tab = f"{tabs_id}-{data_tab}"
 
-        self.env.temp_data[tabs_key]["tab_titles"].append((data_tab, tab_name))
+        tab_set = self.env.temp_data[tabs_key]
+        selected = tab_set["show_first_tab"] and not tab_set["tab_titles"]
+        tab_name["aria-selected"] = "true" if selected else "false"
+        tab_set["tab_titles"].append((data_tab, tab_name))
 
         panel = SphinxTabsPanel()
         panel["role"] = "tabpanel"
@@ -184,9 +189,7 @@ class TabDirective(SphinxDirective):
         panel["classes"].append("sphinx-tabs-panel")
         panel["classes"].extend(sorted(self.tab_classes))
 
-        if self.env.temp_data[tabs_key]["is_first_tab"]:
-            self.env.temp_data[tabs_key]["is_first_tab"] = False
-        else:
+        if not selected:
             panel["hidden"] = "true"
 
         self.state.nested_parse(self.content[1:], self.content_offset, panel)
