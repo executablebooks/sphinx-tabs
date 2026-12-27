@@ -1,9 +1,3 @@
-try {
-  var session = window.sessionStorage || {};
-} catch (e) {
-  var session = {};
-}
-
 window.addEventListener("DOMContentLoaded", () => {
   const allTabs = document.querySelectorAll('.sphinx-tabs-tab');
   const tabLists = document.querySelectorAll('[role="tablist"]');
@@ -17,7 +11,13 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   // Restore group tab selection from session
-  const lastSelected = session.getItem('sphinx-tabs-last-selected');
+  let lastSelected;
+  try {
+    lastSelected = window.sessionStorage.getItem('sphinx-tabs-last-selected');
+  } catch (e) {
+    // Storage may be unavailable, for example in a sandboxed frame.
+    return;
+  }
   if (lastSelected != null) selectNamedTabs(lastSelected);
 });
 
@@ -70,8 +70,11 @@ function changeTabs(e) {
     selectNamedTabs(name, this.id);
 
     if (this.classList.contains("group-tab")) {
-      // Persist during session
-      session.setItem('sphinx-tabs-last-selected', name);
+      try {
+        window.sessionStorage.setItem('sphinx-tabs-last-selected', name);
+      } catch (e) {
+        // Keep the tabs usable even if storage is blocked or full.
+      }
     }
   }
 
