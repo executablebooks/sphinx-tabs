@@ -77,8 +77,8 @@ function changeTabs(e) {
 
   const positionAfter = this.parentNode.getBoundingClientRect().top;
   const positionDelta = positionAfter - positionBefore;
-  // Scroll to offset content resizing
-  window.scrollTo(0, window.scrollY + positionDelta);
+  // Compensate before the next paint, even on pages with smooth scrolling.
+  window.scrollTo({ top: window.scrollY + positionDelta, behavior: "instant" });
 }
 
 /**

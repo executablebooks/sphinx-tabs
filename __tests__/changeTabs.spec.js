@@ -2,6 +2,23 @@ const { changeTabs } = require("../sphinx_tabs/static/tabs");
 global.scrollTo = jest.fn();
 
 describe("changeTabs", () => {
+    it("compensates for layout shifts immediately without changing horizontal scroll", () => {
+        document.body.innerHTML =
+        '<div><div role="tablist">' +
+        '  <button aria-controls="panel" aria-selected="false">Tab</button>' +
+        '</div><div id="panel" hidden>Content</div></div>';
+
+        const tab = document.querySelector('button');
+        tab.parentNode.getBoundingClientRect = jest.fn()
+            .mockReturnValueOnce({ top: 100 })
+            .mockReturnValueOnce({ top: 350 });
+        changeTabs.call(tab);
+        expect(window.scrollTo).toHaveBeenLastCalledWith({
+            top: window.scrollY + 250,
+            behavior: "instant"
+        });
+    })
+
     it("changes tab when new tab is selected", () => {
         document.body.innerHTML =
         '<div>' +
